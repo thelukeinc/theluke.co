@@ -1,0 +1,5 @@
+<!-- Luke Inc favicon: lime "signal" dot on an ink tile -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Luke Inc">
+  <rect width="64" height="64" fill="#111110"/>
+  <circle cx="32" cy="32" r="12" fill="#b6ff2e"/>
+</svg>

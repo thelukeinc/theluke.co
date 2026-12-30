@@ -1,0 +1,22 @@
+# Cloudflare Pages response headers for Luke Inc (theluke.co)
+# https://developers.cloudflare.com/pages/platform/headers/
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+
+# HTML always revalidates so new deploys show up immediately
+/
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Static assets: short public cache (filenames are not content-hashed)
+/*.css
+/*.js
+/*.png
+/*.svg
+/*.webmanifest
+/*.txt
+/*.xml
+  Cache-Control: public, max-age=3600

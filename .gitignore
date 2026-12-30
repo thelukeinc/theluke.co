@@ -1,0 +1,8 @@
+# macOS
+.DS_Store
+
+# Local build artifacts (deploy zip)
+*.zip
+
+# Unrelated project in the working directory
+institute-of-ufology/

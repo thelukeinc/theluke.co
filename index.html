@@ -1,0 +1,318 @@
+<!doctype html>
+<!--
+  Luke Inc — index.html
+  --------------------------------------------------------------------------
+  A single static page in two acts:
+    1. #intro   — opens as a blank grey sheet; scrolling through its tall
+                  "runway" fades it to ink, slides the headline in and starts
+                  the hero glitch show (driven by js/main.js + css/style.css).
+    2. #contact — grey section with the email, socials, a mailto contact form
+                  and footer. A CSS-only glitch leaks in from its top edge.
+
+  Conventions
+    - BEM class names: block__element--modifier (e.g. .intro__glitch--a).
+    - Decorative layers are aria-hidden="true" so screen readers skip them.
+    - The hero's ghost headline copies are generated at runtime by js/main.js.
+    - Head section carries the full SEO / social / manifest meta set; every
+      URL in the canonical, Open Graph, Twitter and JSON-LD tags points at
+      https://theluke.co/ — update those if the site moves domain.
+
+  License: MIT — see LICENSE and README.md.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!-- ===== Core SEO ===== -->
+  <title>Luke Inc — Always Thinking....</title>
+  <meta name="description" content="Luke Inc — I love building, and if you do too, let’s make something! Web design, front-end development and motion, built by hand.">
+  <meta name="author" content="Luke Chulack">
+  <meta name="application-name" content="Luke Inc">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://theluke.co/">
+  <meta name="theme-color" content="#a7a6a1">
+  <meta name="color-scheme" content="only light">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- ===== Mobile web app ===== -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Luke Inc">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!-- ===== Open Graph (Facebook, Slack, WhatsApp, iMessage…) ===== -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Luke Inc">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://theluke.co/">
+  <meta property="og:title" content="Luke Inc — Always Thinking....">
+  <meta property="og:description" content="I love building, and if you do too, let’s make something! Web design, front-end development and motion, built by hand.">
+  <meta property="og:image" content="https://theluke.co/og-image.png">
+  <meta property="og:image:secure_url" content="https://theluke.co/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Luke Inc — Always Thinking.... in bold type with four lime-green square dots on a dark background.">
+
+  <!-- ===== Twitter / X card ===== -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Luke Inc — Always Thinking....">
+  <meta name="twitter:description" content="I love building, and if you do too, let’s make something! Web design, front-end development and motion, built by hand.">
+  <meta name="twitter:image" content="https://theluke.co/og-image.png">
+  <meta name="twitter:image:alt" content="Luke Inc — Always Thinking.... in bold type with four lime-green square dots on a dark background.">
+
+  <!-- ===== Icons, sitemap & fonts ===== -->
+  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="sitemap.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+
+  <!-- ===== Styles & progressive-enhancement flag ===== -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Runs before first paint: adds .js so the no-JS fallback rules in
+       css/style.css (section 16) only apply when scripting is unavailable.
+       .is-booting lets CSS hold the real hero headline back for the load-in
+       window (section 17); it is skipped when the card itself will be skipped
+       (reduced motion or a deep link). If main.js never boots, onerror on its
+       <script> tag (or the fail-open catch in main.js) drops both classes to
+       show the static hero. -->
+  <script>
+    document.documentElement.classList.add('js');
+    if (
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+      !window.location.hash
+    ) {
+      document.documentElement.classList.add('is-booting');
+    }
+  </script>
+
+  <!-- ===== Structured data (schema.org) =====
+       One @graph with three linked nodes: WebSite → WebPage → Person.
+       The Person @id is what the WebPage "about" property points at. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://theluke.co/#website",
+        "url": "https://theluke.co/",
+        "name": "Luke Inc",
+        "description": "Luke Inc — I love building, and if you do too, let’s make something! Web design, front-end development and motion, built by hand.",
+        "publisher": { "@id": "https://theluke.co/#person" },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://theluke.co/#webpage",
+        "url": "https://theluke.co/",
+        "name": "Luke Inc — Always Thinking....",
+        "description": "Luke Inc — I love building, and if you do too, let’s make something! Web design, front-end development and motion, built by hand.",
+        "isPartOf": { "@id": "https://theluke.co/#website" },
+        "about": { "@id": "https://theluke.co/#person" },
+        "dateModified": "2026-12-29",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://theluke.co/#person",
+        "name": "Luke Chulack",
+        "url": "https://theluke.co/",
+        "jobTitle": "Web Designer & Developer",
+        "description": "Web designer and front-end developer building expressive, fast, hand-made websites.",
+        "email": "mailto:hello@theluke.co",
+        "sameAs": [
+          "https://github.com/thelukeinc",
+          "https://huggingface.co/TheLukeinc",
+          "https://thelukeinc.substack.com/"
+        ],
+        "knowsAbout": ["Web design", "Front-end development", "Motion design", "Accessibility", "Web performance"]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Keyboard-only shortcut: hidden off-screen until it receives focus -->
+  <a class="skip" href="#contact">Skip to contact</a>
+
+  <!-- Fixed page-wide overlays: film grain (z 120) and scroll progress bar -->
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+
+  <!-- Fixed header; `.difference` blend keeps it readable on grey and ink -->
+  <header class="nav">
+    <a class="nav__mark" href="#top" aria-label="Luke Inc — back to top">Luke<span> Inc</span></a>
+    <nav class="nav__links" aria-label="Primary">
+      <a class="nav__cta" href="#contact"><span class="nav__dot" aria-hidden="true"></span>Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!--
+      ===== Act 1: the intro =====
+      .intro is a tall scroll runway (300vh desktop / 280vh phone). Inside it
+      .intro__stage is sticky and fills the viewport. JS scroll progress p
+      runs 0 → 1 across the runway and drives:
+        .intro__sheet   grey → ink via inline background-color
+        .intro__glow    fades out as the sheet darkens
+        .intro__line-inner  headline rows slide/fade in via the --lp variable
+        .intro__top     "Online" status fades in
+        .intro__aside   tagline + CTA fade in
+        .intro__cue / .intro__index  fade out / in
+        .is-grey        (< 0.24) shows .intro__glitch-bottom
+        .is-unfolded    (> 0.90) starts the full hero glitch show
+      Layer order (back → front): sheet, glow, rules, bottom glitch, scanlines
+      + scan band, inner content (z 2), status row (z 3), glitch bars (z 4).
+    -->
+    <section class="intro" id="intro" aria-label="Introduction">
+      <div class="intro__stage">
+        <!-- Background layers -->
+        <div class="intro__sheet" aria-hidden="true"></div>
+        <div class="intro__glow" aria-hidden="true"></div>
+        <div class="intro__rules" aria-hidden="true"></div>
+
+        <!-- Bottom-edge glitch while the page is still blank grey (.is-grey):
+             scan band + four bars (animated in CSS section 09) -->
+        <div class="intro__glitch-bottom" aria-hidden="true">
+          <span class="edge-scan"></span>
+          <span class="edge-bar"></span>
+          <span class="edge-bar"></span>
+          <span class="edge-bar"></span>
+          <span class="edge-bar"></span>
+        </div>
+
+        <!-- Unfolded hero glitch overlays: scanlines, sweeping scan band and
+             three horizontal bars (animated in CSS section 08) -->
+        <div class="intro__scanlines" aria-hidden="true"></div>
+        <div class="intro__scan" aria-hidden="true"></div>
+        <div class="intro__glitch-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <!-- Status row: "Online" sits at the top-right of the stage -->
+        <div class="intro__top">
+          <p class="mono intro__status"><span class="dot" aria-hidden="true"></span>Online</p>
+        </div>
+
+        <div class="intro__inner">
+          <!-- Headline: each row has an outer .intro__line (spacing) and an
+               inner .intro__line-inner (slides in via --lp). JS clones both
+               rows into two decorative .intro__glitch layers for the ghost
+               effect. The four dots are separate spans so they can bob. -->
+          <h1 class="intro__title">
+            <span class="intro__line"><span class="intro__line-inner">Always</span></span>
+            <span class="intro__line"><span class="intro__line-inner"><em>Thinking</em><span class="intro__dots"><span>.</span><span>.</span><span>.</span><span>.</span></span></span></span>
+          </h1>
+
+          <!-- Tagline + text CTA (pinned bottom-right on desktop) -->
+          <div class="intro__aside">
+            <p>I love building, and if you do too, let’s make something!</p>
+            <a class="text-link" href="#contact">Start a project <span class="arrow" aria-hidden="true">↓</span></a>
+          </div>
+
+          <!-- Bottom meta row: scroll cue on the left, section counter right -->
+          <div class="intro__meta">
+            <p class="mono intro__cue">Scroll to unfold <span class="cue-line" aria-hidden="true"></span></p>
+            <p class="mono intro__index">01 <span class="slash">/</span> 02</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      ===== Act 2: contact =====
+      Grey background, two-column grid (intro left, form right; stacked ≤ 900px).
+      .contact__glitch-top is pure CSS: glitch bars + a falling scan band leak
+      in from the top edge (z 2, pointer-transparent), mirroring the grey
+      page's bottom glitch. The giant "Hello" ghost drifts with parallax
+      (js/main.js reads its data-speed attribute).
+    -->
+    <section class="contact" id="contact">
+      <!-- Decorative parallax background word -->
+      <div class="contact__ghost" data-speed="-0.05" aria-hidden="true">Hello</div>
+
+      <!-- Top-edge glitch (always on): scan band + four bars, CSS section 11 -->
+      <div class="contact__glitch-top" aria-hidden="true">
+        <span class="edge-scan"></span>
+        <span class="edge-bar"></span>
+        <span class="edge-bar"></span>
+        <span class="edge-bar"></span>
+        <span class="edge-bar"></span>
+      </div>
+
+      <!-- Eyebrow row ("02 — Contact"); twitches in sync with the glitch -->
+      <div class="contact__head">
+        <p class="mono eyebrow eyebrow--dark"><span class="eyebrow__dot" aria-hidden="true"></span>02 — Contact</p>
+      </div>
+
+      <div class="contact__main">
+        <!-- Left column: heading, lede, email + Copy button, social links.
+             [data-reveal] slides the block up when it scrolls into view. -->
+        <div class="contact__intro" data-reveal>
+          <h2 class="contact__title">Have something<br><em>ambitious</em><br>in mind?</h2>
+          <p class="contact__lede">Tell me what you’re building, who it’s for, and what “good” looks like.</p>
+          <div class="contact__email-row">
+            <a class="contact__email" href="mailto:hello@theluke.co">hello@theluke.co</a>
+            <!-- data-copy is the text copied by initCopyEmailButton(); the
+                 visually hidden status span announces "Copied" / failure -->
+            <button class="contact__copy mono" type="button" data-copy="hello@theluke.co" aria-label="Copy email address">Copy</button>
+            <span class="sr-only" role="status" data-copy-status></span>
+          </div>
+          <ul class="contact__socials mono">
+            <li><a href="https://github.com/thelukeinc" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://huggingface.co/TheLukeinc" target="_blank" rel="noreferrer">Hugging Face <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://thelukeinc.substack.com/" target="_blank" rel="noreferrer">Substack <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+
+        <!-- Right column: contact form. No backend — the mailto: action is a
+             no-JS fallback so fields are never sent to this page as a GET
+             query. With JS, initContactForm trims the fields, runs native
+             validation via reportValidity() and hands off to mailto: with an
+             encoded subject and body. -->
+        <form class="contact__form" action="mailto:hello@theluke.co" method="post" enctype="text/plain">
+          <div class="contact__field">
+            <label class="mono" for="name">01 — Your Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="The Luke" required>
+          </div>
+          <div class="contact__field">
+            <label class="mono" for="email">02 — Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="luke@theluke.co" required>
+          </div>
+          <div class="contact__field">
+            <label class="mono" for="project">03 — Telling me something interesting</label>
+            <textarea id="project" name="project" rows="4" placeholder="A launch, a project, something else..." required></textarea>
+          </div>
+          <button class="contact__submit" type="submit">
+            <span>Send</span>
+            <span class="contact__submit-arrow" aria-hidden="true">→</span>
+          </button>
+          <!-- aria-live region receives "Opening your email app…" on submit -->
+          <p class="contact__form-status mono" aria-live="polite"></p>
+          <p class="contact__form-note mono">This opens your email app. No data is stored.</p>
+        </form>
+      </div>
+
+      <footer class="footer">
+        <p class="mono">© 2026 Luke Chulack</p>
+        <p class="mono">The page ends where it began.</p>
+        <a class="mono footer__top" href="#top">Back to top ↑</a>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Interaction controller: intro unfold timeline, glitch clones, parallax,
+       scroll reveals, mailto form hand-off and copy-email button. If the file
+       fails to load, drop the enhancement classes so the static fallback in
+       css/style.css (section 16) shows the content instead of hiding it. -->
+  <script src="js/main.js" onerror="document.documentElement.classList.remove('js', 'is-booting')"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Luke Inc — crawler rules
+# All pages are public; the sitemap lists the canonical homepage.
+User-agent: *
+Allow: /
+
+Sitemap: https://theluke.co/sitemap.xml

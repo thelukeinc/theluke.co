@@ -1,0 +1,459 @@
+<!doctype html>
+<!--
+  Luke Inc — 404.html
+  --------------------------------------------------------------------------
+  Standalone "lost signal" error page. It is intentionally self-contained:
+  all styles live in the <style> block below, there is no JavaScript, and the
+  only external requests are Google Fonts and /favicon.svg.
+
+  The page reuses the homepage's ink/lime language — fixed grid rules,
+  scanlines, a sweeping scan band, two glitching bars and an outlined "404"
+  with lime/mint ghost slices — so a wrong turn still feels on-brand.
+
+  Deploying: map missing routes to this file at the server/CDN level, e.g.
+    - Apache:   ErrorDocument 404 /404.html
+    - Netlify:  /*  /404.html  200   (or rely on Netlify's automatic 404.html)
+    - Nginx:    error_page 404 /404.html;
+    - GitHub Pages / Cloudflare Pages: serve 404.html automatically.
+
+  Class names follow BEM: block__element--modifier (e.g. .code__ghost--a).
+
+  License: MIT — see LICENSE and README.md.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 — Page not found · Luke Inc</title>
+  <meta name="description" content="Lost signal. This page doesn’t exist — head back to theluke.co and let’s make something.">
+  <!-- Keep error pages out of search indexes, but let crawlers follow the links -->
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#111110">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <style>
+    /* ======================================================================
+       01. Design tokens
+       ====================================================================== */
+    :root {
+      --ink: #111110;
+      --paper: #ece9e0;
+      --accent: #b6ff2e; /* lime: primary accent */
+      --mint: #4dff92;   /* secondary green: ghost slices + bar gradients */
+      --line: rgba(236, 233, 224, 0.15);
+      --pad: clamp(1.25rem, 4vw, 4rem);
+      --font-sans: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    /* ======================================================================
+       02. Reset & base
+       ====================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: clip;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; text-decoration: none; }
+    h1, p { margin: 0; }
+    ::selection { background: var(--accent); color: var(--ink); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+    /* ======================================================================
+       03. Shared utilities
+       ====================================================================== */
+
+    /* Small uppercase monospace label (eyebrow, nav link, footer) */
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 400;
+      letter-spacing: 0.09em;
+      line-height: 1.6;
+      text-transform: uppercase;
+    }
+    /* Lime status dot used beside the error message and nav contact link */
+    .dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      margin-right: 0.55rem;
+      border-radius: 50%;
+      background: var(--accent);
+      vertical-align: 1px;
+    }
+
+    /* ======================================================================
+       04. Ambient background layers (fixed, decorative, pointer-transparent)
+       .rules     – faint vertical column guides, one every 25%
+       .scanlines – repeating lime 1px scanlines (screen blend)
+       .scan      – soft lime scan band sweeping down the viewport (8s loop)
+       .bars      – two horizontal glitch bars snapping on a 5.2s steps cycle
+       ====================================================================== */
+    .rules,
+    .scanlines,
+    .scan,
+    .bars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+    .rules {
+      z-index: 0;
+      background-image: linear-gradient(90deg, rgba(236, 233, 224, 0.06) 1px, transparent 1px);
+      background-size: 25% 100%;
+    }
+    .scanlines {
+      z-index: 1;
+      background: repeating-linear-gradient(0deg, rgba(182, 255, 46, 0.04) 0 1px, transparent 1px 4px);
+      mix-blend-mode: screen;
+    }
+    .scan {
+      z-index: 0;
+      bottom: auto;
+      height: 28vh;
+      background: linear-gradient(180deg, transparent 0%, rgba(182, 255, 46, 0.05) 38%, rgba(182, 255, 46, 0.13) 50%, rgba(182, 255, 46, 0.05) 62%, transparent 100%);
+      mix-blend-mode: screen;
+      animation: sweep 8s linear infinite;
+    }
+    @keyframes sweep {
+      from { transform: translateY(-30vh); }
+      to { transform: translateY(115vh); }
+    }
+
+    /* Two glitch bars: span 1 = thin lime bar (bar-a), span 2 = mint bar (bar-b) */
+    .bars { z-index: 4; overflow: hidden; mix-blend-mode: screen; }
+    .bars span {
+      position: absolute;
+      left: 0;
+      display: block;
+      width: 100%;
+      opacity: 0;
+      transform-origin: 0 50%;
+      animation: bar-a 5.2s steps(1, end) infinite;
+    }
+    .bars span:nth-child(1) {
+      top: 30%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent) 14%, var(--accent) 58%, transparent 82%);
+    }
+    .bars span:nth-child(2) {
+      top: 62%;
+      height: 9px;
+      background: linear-gradient(90deg, transparent 18%, var(--mint) 36%, rgba(182, 255, 46, 0.85) 58%, transparent 84%);
+      animation-name: bar-b;
+    }
+    @keyframes bar-a {
+      0%, 0.5%, 6.5%, 9.5%, 11.5%, 100% { opacity: 0; transform: translate3d(0, 0, 0) scaleX(0.2); }
+      0.7% { opacity: 0.95; transform: translate3d(8vw, 0, 0) scaleX(0.34); }
+      1.8% { opacity: 0; transform: translate3d(26vw, 0, 0) scaleX(0.18); }
+      2.4% { opacity: 0.85; transform: translate3d(36vw, 0, 0) scaleX(0.24); }
+      3.6% { opacity: 0; transform: translate3d(12vw, 0, 0) scaleX(0.46); }
+      4.3% { opacity: 1; transform: translate3d(44vw, 0, 0) scaleX(0.14); }
+      5.4% { opacity: 0; transform: translate3d(60vw, 0, 0) scaleX(0.26); }
+      6.2% { opacity: 0.9; transform: translate3d(16vw, 0, 0) scaleX(0.2); }
+      7.2% { opacity: 0; transform: translate3d(38vw, 0, 0) scaleX(0.16); }
+      9.7% { opacity: 0.85; transform: translate3d(24vw, 0, 0) scaleX(0.2); }
+      10.6% { opacity: 0; transform: translate3d(48vw, 0, 0) scaleX(0.28); }
+    }
+    @keyframes bar-b {
+      0%, 1.6%, 3.2%, 4.9%, 6.8%, 9.0%, 11.2%, 100% { opacity: 0; transform: translate3d(0, 0, 0) scaleX(0.12); }
+      1.8% { opacity: 0.8; transform: translate3d(28vw, 0, 0) scaleX(0.28); }
+      3.4% { opacity: 0.7; transform: translate3d(10vw, 0, 0) scaleX(0.16); }
+      5.1% { opacity: 0.9; transform: translate3d(46vw, 0, 0) scaleX(0.22); }
+      6.1% { opacity: 0; transform: translate3d(62vw, 0, 0) scaleX(0.14); }
+      9.2% { opacity: 0.8; transform: translate3d(32vw, 0, 0) scaleX(0.2); }
+      10.2% { opacity: 0; transform: translate3d(50vw, 0, 0) scaleX(0.16); }
+    }
+
+    /* ======================================================================
+       05. Header
+       ====================================================================== */
+    .nav {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: clamp(1.1rem, 2.2vw, 1.6rem) var(--pad);
+    }
+    .mark {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    .mark span { opacity: 0.55; font-weight: 500; }
+    .nav__cta { font-size: 0.62rem; transition: color 0.25s var(--ease-out); }
+    .nav__cta:hover { color: var(--accent); }
+
+    /* ======================================================================
+       06. 404 content
+       ====================================================================== */
+
+    /* Main column: centered vertically, left-aligned, fills the viewport
+       between header and footer */
+    .not-found {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: clamp(3rem, 8vh, 6rem) var(--pad);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      color: rgba(236, 233, 224, 0.78);
+    }
+    .eyebrow .dot { margin-right: 0.6rem; }
+
+    /* Big "404" display type, with an italic serif "0" and lime dots */
+    .code {
+      position: relative;
+      margin-top: clamp(1.4rem, 3vh, 2.4rem);
+      font-size: clamp(5.2rem, 21vw, 15.5rem);
+      font-weight: 800;
+      line-height: 0.82;
+      letter-spacing: -0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .code__row { position: relative; display: block; }
+    .code em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 0.94em;
+      line-height: 0;
+      letter-spacing: -0.02em;
+      text-transform: none;
+    }
+    .code__dots {
+      display: inline-block;
+      margin-left: 0.04em;
+      font-size: 0.42em;
+      font-weight: 800;
+      letter-spacing: 0;
+      color: var(--accent);
+      vertical-align: baseline;
+    }
+    .code__dots span {
+      display: inline-block;
+      animation: think-dot 2.4s ease-in-out infinite;
+    }
+    .code__dots span:nth-child(2) { animation-delay: 0.16s; }
+    .code__dots span:nth-child(3) { animation-delay: 0.32s; }
+    .code__dots span:nth-child(4) { animation-delay: 0.48s; }
+    /* Four dots bob one after another (same rhythm as the homepage headline) */
+    @keyframes think-dot {
+      0%, 55%, 100% { transform: translateY(0); opacity: 1; }
+      20% { transform: translateY(-0.06em); opacity: 0.45; }
+    }
+
+    /* Two stacked copies of "404" (--a lime, --b mint) clipped into moving
+       horizontal slices — the glitch ghost behind/over the real headline */
+    .code__ghost {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+      color: var(--accent);
+      clip-path: inset(0 0 100% 0);
+      mix-blend-mode: screen;
+    }
+    .code__ghost--b { color: var(--mint); }
+    .code__ghost--a { animation: code-slice-a 5.2s steps(1, end) infinite; }
+    .code__ghost--b { animation: code-slice-b 5.2s steps(1, end) infinite; }
+    @keyframes code-slice-a {
+      0%, 0.6%, 11.8%, 100% { clip-path: inset(0 0 100% 0); transform: translate(0, 0); }
+      0.8% { clip-path: inset(10% 0 58% 0); transform: translate(-0.05em, 0); }
+      2.2% { clip-path: inset(46% 0 32% 0); transform: translate(0.04em, -0.01em); }
+      3.8% { clip-path: inset(68% 0 12% 0); transform: translate(-0.06em, 0.01em); }
+      5.4% { clip-path: inset(24% 0 52% 0); transform: translate(0.05em, 0); }
+      7.0% { clip-path: inset(58% 0 22% 0); transform: translate(-0.04em, 0.01em); }
+      8.6% { clip-path: inset(82% 0 2% 0); transform: translate(0.05em, 0); }
+      10.2% { clip-path: inset(32% 0 46% 0); transform: translate(-0.05em, -0.01em); }
+    }
+    @keyframes code-slice-b {
+      0%, 0.6%, 11.8%, 100% { clip-path: inset(0 0 100% 0); transform: translate(0, 0); }
+      0.8% { clip-path: inset(62% 0 20% 0); transform: translate(0.05em, 0.01em); }
+      2.2% { clip-path: inset(14% 0 68% 0); transform: translate(-0.04em, 0); }
+      3.8% { clip-path: inset(38% 0 44% 0); transform: translate(0.05em, -0.01em); }
+      5.4% { clip-path: inset(78% 0 6% 0); transform: translate(-0.04em, 0); }
+      7.0% { clip-path: inset(6% 0 76% 0); transform: translate(0.04em, 0.01em); }
+      8.6% { clip-path: inset(50% 0 32% 0); transform: translate(-0.05em, 0); }
+      10.2% { clip-path: inset(22% 0 60% 0); transform: translate(0.04em, 0.01em); }
+    }
+
+    /* Friendly apology line under the 404 */
+    .lede {
+      max-width: 34ch;
+      margin-top: clamp(1.6rem, 4vh, 2.6rem);
+      font-size: clamp(1rem, 1.3vw, 1.15rem);
+      line-height: 1.6;
+      color: rgba(236, 233, 224, 0.76);
+    }
+
+    /* Action row: primary lime button + secondary text link */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.2rem 1.8rem;
+      margin-top: clamp(2rem, 4vh, 3rem);
+    }
+    /* Solid lime button ("Back to home →"); inverts to paper on hover and
+       slides the arrow right */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2.4rem;
+      padding: 1.05rem 1.4rem;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      transition: background-color 0.25s var(--ease-out), border-color 0.25s var(--ease-out), color 0.25s var(--ease-out);
+    }
+    .btn span { font-family: var(--font-sans); font-size: 1.05rem; transition: transform 0.25s var(--ease-out); }
+    .btn:hover { background: var(--paper); border-color: var(--paper); }
+    .btn:hover span { transform: translateX(5px); }
+
+    /* Underlined secondary link ("Start a project ↓"); lime on hover */
+    .link {
+      padding-bottom: 2px;
+      border-bottom: 1px solid rgba(236, 233, 224, 0.35);
+      font-size: 0.62rem;
+      color: var(--paper);
+      transition: color 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+    }
+    .link:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* ======================================================================
+       07. Footer
+       ====================================================================== */
+    .footer {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem 1.2rem;
+      margin: 0 var(--pad);
+      padding: 1.4rem 0 1.8rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.58rem;
+      color: rgba(236, 233, 224, 0.62);
+    }
+
+    /* ======================================================================
+       08. Responsive & touch tweaks
+       ====================================================================== */
+
+    /* Phones: scale the 404 word, bump microcopy to a readable ~11.5px */
+    @media (max-width: 640px) {
+      .mono,
+      .nav__cta,
+      .link,
+      .footer { font-size: 0.72rem; }
+      .btn { font-size: 0.72rem; }
+      .code { font-size: clamp(4.4rem, 28vw, 9rem); }
+      .lede { font-size: 0.95rem; }
+    }
+
+    /* Touch devices (also covers tablets > 640px): readable microcopy plus
+       invisible ::before hit areas (~44px tall) around the small nav/link
+       targets so they are easy to tap without shifting the layout */
+    @media (pointer: coarse) {
+      .mono,
+      .nav__cta,
+      .link,
+      .footer { font-size: 0.72rem; }
+      .btn { font-size: 0.72rem; }
+      .mark,
+      .nav__cta,
+      .link { position: relative; }
+      .mark::before,
+      .nav__cta::before,
+      .link::before {
+        content: "";
+        position: absolute;
+        inset: -0.9rem -0.65rem;
+      }
+    }
+
+    /* ======================================================================
+       09. Reduced motion
+       ====================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+      .bars, .scan, .scanlines, .code__ghost { display: none !important; }
+      .code__dots span { animation: none !important; transform: none !important; opacity: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Fixed ambient layers (see CSS section 04) -->
+  <div class="rules" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="scan" aria-hidden="true"></div>
+  <div class="bars" aria-hidden="true"><span></span><span></span></div>
+
+  <!-- Header: brand links home, Contact links to the homepage contact section -->
+  <header class="nav">
+    <a class="mark" href="/" aria-label="Luke Inc — back to home">Luke<span> Inc</span></a>
+    <a class="mono nav__cta" href="/#contact"><span class="dot" aria-hidden="true"></span>Contact</a>
+  </header>
+
+  <main class="not-found">
+    <p class="mono eyebrow"><span class="dot" aria-hidden="true"></span>Error 404 — Page not found</p>
+
+    <!-- The h1 exposes a clean "404" to assistive tech; the visible row,
+         dots and two ghost copies are decorative (aria-hidden) -->
+    <h1 class="code" aria-label="404">
+      <span class="code__row" aria-hidden="true">4<em>0</em>4<span class="code__dots"><span>.</span><span>.</span><span>.</span><span>.</span></span></span>
+      <span class="code__ghost code__ghost--a" aria-hidden="true">4<em>0</em>4</span>
+      <span class="code__ghost code__ghost--b" aria-hidden="true">4<em>0</em>4</span>
+    </h1>
+
+    <p class="lede">This page hasn’t been thought of yet. Let’s get you back to somewhere that has.</p>
+
+    <div class="actions">
+      <a class="btn" href="/">Back to home <span aria-hidden="true">→</span></a>
+      <a class="mono link" href="/#contact">Start a project <span aria-hidden="true">↓</span></a>
+    </div>
+  </main>
+
+  <footer class="footer mono">
+    <span>© 2026 Luke Chulack</span>
+    <span>Always Thinking....</span>
+  </footer>
+</body>
+</html>
