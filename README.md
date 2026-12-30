@@ -47,6 +47,16 @@ python3 -m http.server 4173
 # 404 page: http://localhost:4173/404.html
 ```
 
+### Cloudflare Pages (Git-connected)
+
+The site lives at **[github.com/thelukeinc/theluke.co](https://github.com/thelukeinc/theluke.co)** (`main` branch). In Cloudflare Pages, choose **Connect to Git → GitHub → thelukeinc/theluke.co**, then deploy with:
+
+- **Production branch:** `main`
+- **Build command:** *(none — leave blank)*
+- **Build output directory:** `/` (root)
+
+Cloudflare serves `404.html` for unknown routes automatically and applies `_headers`. Attach `theluke.co` as the custom domain in Pages → Custom domains. Alternatively, upload `theluke-co-cloudflare-pages.zip` via **Direct Upload** with the same settings.
+
 Any static host works (Netlify, Cloudflare Pages, GitHub Pages, Vercel, S3 + CDN, nginx, Apache). Point your host's 404 handler at `404.html`:
 
 - **Apache:** `ErrorDocument 404 /404.html`
